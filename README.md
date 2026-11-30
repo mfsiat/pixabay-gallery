@@ -39,11 +39,13 @@ Get a free API key at [pixabay.com/api/docs](https://pixabay.com/api/docs/).
 
 ## Security Note
 
-This is a client-side-only React app. The Pixabay API key is embedded in the JavaScript bundle at build time and **is visible to anyone who inspects the page source**. This is inherent to any static SPA: a `VITE_*` env var is inlined into the bundle and shipped to the browser.
+This is a client-side-only React app deployed to GitHub Pages. The Pixabay API key is embedded in the JavaScript bundle at build time and **is visible to anyone who inspects the page source**. This is inherent to any static SPA: a `VITE_*` env var is inlined into the bundle and shipped to the browser. There is no server in this deployment to hold the key.
 
-Recommended mitigations:
+**Accepted-risk decision ([#87](https://github.com/mfsiat/pixabay-gallery/issues/87)):** for this public demo we intentionally ship a Pixabay **free-tier** key. Such keys are **read-only** (image search only), **rate-limited**, and carry **no billing or account risk**, so public exposure is low-impact. We accept the exposure rather than add server infrastructure. The key is treated as disposable and rotated if abuse is observed.
+
+If you fork this for anything higher-stakes, prefer one of:
 - **Restrict the key by referrer domain** in your Pixabay account settings so it cannot be used from other origins.
-- **Proxy via a backend** (e.g. a Next.js API route or serverless function) to keep the key server-side — see [issue #43](https://github.com/mfsiat/pixabay-gallery/issues/43) for details.
+- **Proxy via a backend** (e.g. a serverless function on Cloudflare/Netlify/Vercel) to keep the key server-side.
 - Treat the key as **disposable** — rotate it immediately if you suspect abuse.
 
 Never store sensitive keys (Stripe, AWS, etc.) in a client-inlined `VITE_*` env var in a public repository.
